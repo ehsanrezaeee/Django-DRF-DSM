@@ -6,7 +6,6 @@ logger = logging.getLogger(__name__)
 
 @shared_task(bind=True, max_retries=3)
 def process_document_upload(self, document_id: str):
-    """Background task: generate and persist a pre-signed URL after upload."""
     from .models import Document
     from django.core.files.storage import default_storage
 

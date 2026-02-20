@@ -13,12 +13,10 @@ from .tasks import process_document_upload
 
 
 def _log(user, document, action, details=''):
-    """Bonus: Audit Logging"""
     AuditLog.objects.create(user=user, document=document, action=action, details=details)
 
 
 def _notify(notification_type: str, document: Document):
-    """Bonus: Django Channels WebSocket notifications"""
     channel_layer = get_channel_layer()
     async_to_sync(channel_layer.group_send)(
         'documents',
